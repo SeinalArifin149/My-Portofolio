@@ -1,24 +1,19 @@
 import imgQutes from "./profile.png"
 export function ProfileQuotes() {
     return (
-      <div className="col-span-12 md:col-span-3 bg-gray-800 rounded-xl p-6 text-center">
+      <div className="surface-card col-span-12 flex items-center justify-center overflow-hidden p-6 md:col-span-3">
         <img 
         src={imgQutes}
-        alt="Seinal Quotes" />
+        alt="Seinal Arifin"
+        className="max-h-48 w-auto object-contain" />
 
       </div>  
     )
 }
 export function TextQuotes() {
     return (
-            <div className="col-span-12 md:col-span-9
-            bg-gray-900 rounded-xl p-8
-            flex items-center justify-center">
-                <p className="text-xl md:text-2xl
-                    text-gray-100
-                    leading-relaxed
-                    text-center
-                    max-w-xl">
+            <div className="surface-card col-span-12 flex items-center justify-center p-8 md:col-span-9">
+                <p className="max-w-xl text-center text-lg leading-relaxed text-slate-200 md:text-2xl">
             “Kode bukan hanya tentang logika,
             tapi tentang kesabaran, konsistensi,
             dan keberanian untuk terus belajar

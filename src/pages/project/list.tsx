@@ -63,42 +63,23 @@ const containerVariants = {
 
 const itemVariants = {
     hidden: { y: 20, opacity: 0 },
-    visible: {
-        y: 0,
-        opacity: 1,
-        transition: { duration: 0.5 },
-    },
+    visible: { y: 0, opacity: 1, transition: { duration: 0.5 } },
 };
 
 export default function ProjectSection() {
     return (
-        <section className="bg-[#050b16] py-5">
-            <div className="max-w-6xl mx-auto px-6">
-                <motion.div 
-                    variants={containerVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.2 }}
-                    className="scrollbar-thin scrollbar-thumb-zinc-800 flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory"
-                >
-                    {portfolios.map((item, index) => (
-                        <motion.div 
-                            key={index} 
-                            variants={itemVariants}
-                            className="
-                            min-w-[85%] 
-                            
-                            sm:min-w-0
-                            sm:w-[340px] 
-                            flex-shrink-0
-                            snap-center
-                            "
-                        >
-                            <ActivityCard {...item} />
-                        </motion.div>
-                    ))}
+        <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+            className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3"
+        >
+            {portfolios.map((item) => (
+                <motion.div key={item.title} variants={itemVariants} className="min-w-0">
+                    <ActivityCard {...item} />
                 </motion.div>
-            </div>
-        </section>
+            ))}
+        </motion.div>
     );
 }

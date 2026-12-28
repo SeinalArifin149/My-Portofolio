@@ -5,20 +5,22 @@ import { SkillBar } from "./skillbar"
 
 export function Portofolio() {
   return (
-    <section className="container mx-auto px-6 py-7" id="portofolio">
-      <div className="grid grid-cols-12 gap-6 items-start">
+    <section className="section-wrap" id="portofolio">
+      <div className="mb-12 text-center">
+        <span className="eyebrow">What I do</span>
+        <h2 className="section-title">Skills &amp; expertise</h2>
+        <p className="section-description mx-auto">
+          Menggabungkan kreativitas dan pendekatan teknis untuk membangun solusi digital yang berguna.
+        </p>
+      </div>
+      <div className="grid grid-cols-12 items-center gap-6 lg:gap-4">
 
-        {/* KIRI */}
         <Devicon_Left />
 
-        {/* TENGAH */}
         <HardSkill />
         <SkillBar/>
 
         <Devicon_Right/>
-
-        {/* (kalau nanti ada kanan, tinggal tambah) */}
-
       </div>
     </section>
   )

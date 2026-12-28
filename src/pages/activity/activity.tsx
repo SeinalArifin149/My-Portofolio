@@ -6,27 +6,32 @@ import { GithubActivity } from "../../components";
 
 export function Activity() {
     return (
-        <motion.div 
+        <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5 }}
-            className="container mx-auto px-6 py-8"
+            className="section-wrap"
             id="activity"
         >
-            <motion.h2 
-                initial={{ y: -20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
+            <motion.div
+                initial={{ y: 20, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.2 }}
-                className="text-white text-3xl font-bold mb-8 text-center"
+                viewport={{ once: true }}
+                className="mb-12 text-center"
             >
-                My Activities
-            </motion.h2>
+                <span className="eyebrow">Beyond the screen</span>
+                <h2 className="section-title">Activities &amp; experience</h2>
+                <p className="section-description mx-auto">
+                    Pengalaman, komunitas, dan hal-hal yang terus membentuk perjalanan saya.
+                </p>
+            </motion.div>
             <ActifytySection />
             <GithubActivity />
-            
+
 
             {/* Quotes */}
-            <motion.div 
+            <motion.div
                 initial={{ y: 40, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true }}

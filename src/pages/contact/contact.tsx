@@ -7,9 +7,9 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="min-h-screen flex items-center justify-center px-6 py-16"
+      className="section-wrap flex flex-col justify-center"
     >
-      <div className="grid md:grid-cols-2 gap-10 max-w-6xl w-full items-center">
+      <div className="surface-card grid w-full items-center gap-8 overflow-hidden p-6 sm:p-10 md:grid-cols-2 md:gap-10 lg:p-14">
 
         {/* TEXT + SOSMED */}
         <motion.div
@@ -17,7 +17,7 @@ export function Contact() {
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="space-y-8 order-2 md:order-1"
+          className="order-2 space-y-8 md:order-1"
         >
           <Text_Contact />
           <Sosmed_Icons />
@@ -35,6 +35,9 @@ export function Contact() {
         </motion.div>
 
       </div>
+      <footer className="pt-8 text-center text-xs text-slate-500">
+        © {new Date().getFullYear()} Seinal Arifin. Dibuat dengan semangat untuk terus belajar.
+      </footer>
     </section>
   );
 }

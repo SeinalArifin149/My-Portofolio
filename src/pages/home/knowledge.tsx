@@ -1,60 +1,25 @@
-const StatItem = ({
-  label,
-  value,
-}: {
-  label: React.ReactNode;
-  value: string;
-}) => (
-  <div className="flex flex-col items-center lg:items-end text-center lg:text-right min-w-[90px]">
-    <span className="text-gray-400 text-xs sm:text-sm mb-1 leading-tight">
-      {label}
-    </span>
-    <span className="text-3xl sm:text-4xl md:text-5xl font-bold text-white">
-      {value}
-    </span>
-  </div>
-);
-
+const stats = [
+  { value: "2+", label: "Tahun pengalaman" },
+  { value: "20+", label: "Proyek selesai" },
+  { value: "21+", label: "Tahun usia" },
+];
 
 export function Knowledge() {
   return (
-    <div className="
-      lg:col-span-3 
-      flex flex-row 
-      lg:flex-col 
-      justify-around 
-      lg:justify-center 
-      gap-6 
-      lg:gap-16 
-      order-3
-      px-5
-    ">
-      <StatItem
-        label={
-          <>
-            Years of
-            <br className="hidden lg:block" />
-            Experience
-          </>
-        }
-        value="2+"
-      />
-
-      <StatItem
-        label={
-          <>
-            Complete
-            <br className="hidden lg:block" />
-            Project
-          </>
-        }
-        value="20+"
-      />
-
-      <StatItem
-        label="Years Old"
-        value="21+"
-      />
+    <div className="grid grid-cols-3 gap-3 lg:grid-cols-1 lg:gap-4">
+      {stats.map((stat) => (
+        <div
+          key={stat.label}
+          className="surface-card flex flex-col items-center justify-center px-3 py-5 text-center lg:items-start lg:px-5 lg:py-4 lg:text-left"
+        >
+          <span className="font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+            {stat.value}
+          </span>
+          <span className="mt-1 text-[0.68rem] leading-tight text-slate-400 sm:text-xs">
+            {stat.label}
+          </span>
+        </div>
+      ))}
     </div>
   );
 }

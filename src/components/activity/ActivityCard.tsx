@@ -1,3 +1,5 @@
+import { FiArrowUpRight } from "react-icons/fi";
+
 interface ActivityCardProps {
   title: string;
   category: string;
@@ -6,37 +8,49 @@ interface ActivityCardProps {
 }
 
 export function ActivityCard({ title, category, image, link }: ActivityCardProps) {
+  const isExternalLink = Boolean(link && link !== "#");
+  const cardClassName =
+    "group surface-card block h-full overflow-hidden p-3 transition duration-300 hover:-translate-y-1 hover:border-brand/30";
+
   const content = (
     <>
-      <div className="w-full h-48 overflow-hidden rounded-lg mb-4">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-slate-800">
         <img
-          src={image} 
+          src={image}
           alt={title}
-          className="w-full h-full object-cover"
+          loading="lazy"
+          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
         />
+        <span className="absolute left-3 top-3 rounded-full border border-white/15 bg-[#08111c]/80 px-3 py-1 text-[0.68rem] font-semibold tracking-wide text-brand backdrop-blur-md">
+          {category}
+        </span>
       </div>
-
-      <h3 className="text-white font-semibold text-lg line-clamp-2">
-        {title}
-      </h3>
-
-      <p className="text-slate-400 text-sm mt-1">
-        {category}
-      </p>
+      <div className="flex items-start justify-between gap-3 px-2 pb-2 pt-4">
+        <h3 className="font-display text-base font-semibold leading-snug text-white sm:text-lg">
+          {title}
+        </h3>
+        {isExternalLink && (
+          <FiArrowUpRight
+            aria-hidden="true"
+            className="mt-1 shrink-0 text-lg text-slate-500 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand"
+          />
+        )}
+      </div>
     </>
   );
 
-  // Bagian ini digabung jadi satu baris string/pake utility class biasa 
-  // supaya tidak ada whitespace liar yang ngerusak utility Tailwind
-  const cardClassName = "block w-full max-w-sm sm:max-w-none bg-[#0b1220] rounded-xl p-4 shadow-lg shadow-black/40 hover:scale-[1.03] transition duration-300 ease-in-out";
-
-  if (link) {
+  if (isExternalLink) {
     return (
-      <a href={link} target="_blank" rel="noopener noreferrer" className={cardClassName}>
+      <a
+        href={link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={cardClassName}
+      >
         {content}
       </a>
     );
   }
 
-  return <div className={cardClassName}>{content}</div>;
+  return <article className={cardClassName}>{content}</article>;
 }

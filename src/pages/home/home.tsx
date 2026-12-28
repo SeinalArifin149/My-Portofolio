@@ -7,16 +7,16 @@ export function Home() {
   return (
     <motion.main
       id="home"
-      className="container mx-auto py-3 lg:py-0 lg:h-[calc(100vh-100px)] flex items-center relative z-10"
+      className="section-wrap flex min-h-[calc(100svh-5rem)] items-center py-16"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.8 }}
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 w-full items-center">
+      <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_0.85fr_0.65fr] lg:gap-10">
 
         {/* Text */}
         <motion.div
-          className="lg:col-span-5"
+          className="order-2 lg:order-1"
           initial={{ x: -50, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{ duration: 0.6 }}
@@ -26,7 +26,7 @@ export function Home() {
 
         {/* Profile */}
         <motion.div
-          className="lg:col-span-4"
+          className="order-1 lg:order-2"
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.2 }}
@@ -36,7 +36,7 @@ export function Home() {
 
         {/* Knowledge */}
         <motion.div
-          className="lg:col-span-3"
+          className="order-3"
           initial={{ y: 40, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.4 }}

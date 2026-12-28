@@ -1,42 +1,190 @@
-@import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Bungee&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap');
+.portfolio-main {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: clip;
+}
 
-@theme {
-  /* --- 1. Keyframes (Definisi Gerakan) --- */
+.portfolio-main::before,
+.portfolio-main::after {
+  position: absolute;
+  z-index: -1;
+  width: 26rem;
+  height: 26rem;
+  border: 1px solid rgb(97 230 210 / 8%);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
 
-  /* Scroll Vertikal (Naik) */
-  @keyframes scroll-vertical {
-    from { transform: translateY(0); }
-    to { transform: translateY(-50%); }
+.portfolio-main::before {
+  top: 22rem;
+  right: -18rem;
+  box-shadow: 0 0 0 3rem rgb(97 230 210 / 2%), 0 0 0 6rem rgb(97 230 210 / 2%);
+}
+
+.portfolio-main::after {
+  top: 72rem;
+  left: -20rem;
+  box-shadow: 0 0 0 3rem rgb(97 230 210 / 2%), 0 0 0 6rem rgb(97 230 210 / 2%);
+}
+
+.section-wrap {
+  width: min(100% - 3rem, 76rem);
+  margin-inline: auto;
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #83e9da;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  width: 1.5rem;
+  height: 1px;
+  background: currentColor;
+  content: "";
+}
+
+.section-title {
+  margin-top: 0.8rem;
+  color: #f3f7fb;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 5vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+
+.section-description {
+  max-width: 42rem;
+  margin-top: 1rem;
+  color: #9aa8b8;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.surface-card {
+  border: 1px solid rgb(169 192 208 / 12%);
+  border-radius: 1.25rem;
+  background: linear-gradient(145deg, rgb(20 31 44 / 94%), rgb(12 20 31 / 94%));
+  box-shadow: 0 20px 60px rgb(0 0 0 / 18%);
+}
+
+.accent-button {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border: 1px solid #61e6d2;
+  border-radius: 999px;
+  background: #61e6d2;
+  padding: 0.75rem 1.25rem;
+  color: #071411;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.accent-button:hover {
+  transform: translateY(-2px);
+  background: transparent;
+  color: #a4f3e8;
+}
+
+.outline-button {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border: 1px solid rgb(169 192 208 / 22%);
+  border-radius: 999px;
+  padding: 0.75rem 1.25rem;
+  color: #d7e0e8;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.outline-button:hover {
+  transform: translateY(-2px);
+  border-color: #61e6d2;
+  color: #a4f3e8;
+}
+
+@keyframes devicon-scroll-up {
+  from {
+    transform: translateY(0);
   }
-
-  /* Scroll Vertikal (Turun) */
-  @keyframes scroll-down {
-    0% { transform: translateY(-50%); }
-    100% { transform: translateY(0%); }
+  to {
+    transform: translateY(-50%);
   }
+}
 
-  /* Scroll Horizontal (Kiri) */
-  @keyframes scroll-left {
-    0% { transform: translateX(0); }
-    /* UBAH: Jadi -50% agar loop tidak putus saat konten diduplikasi */
-    100% { transform: translateX(-50%); }
+@keyframes devicon-scroll-down {
+  from {
+    transform: translateY(-50%);
   }
+  to {
+    transform: translateY(0);
+  }
+}
 
-  /* --- 2. Animations (Nama Class yang dipanggil) --- */
-  
-  /* Class: animate-scroll */
-  --animate-scroll: scroll-vertical 30s linear infinite;
+@keyframes devicon-scroll-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
 
-  /* Class: animate-scroll-down */
-  --animate-scroll-down: scroll-down 30s linear infinite;
+@keyframes devicon-scroll-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
 
-  /* Class: animate-scroll-left */
-  --animate-scroll-left: scroll-left 15s linear infinite;
-  /* animate lgoo navbar */
-  --animate-spin-slow: spin 3s linear infinite;
+.animate-scroll {
+  animation: devicon-scroll-up 30s linear infinite;
+}
 
-  /* font logo */
-  --font-bungee: "Bungee", sans-serif;
-  --font-cormorant: "Cormorant Garamond", serif;
+.animate-scroll-down {
+  animation: devicon-scroll-down 30s linear infinite;
+}
+
+.animate-scroll-left {
+  animation: devicon-scroll-left 18s linear infinite;
+}
+
+.animate-scroll-right {
+  animation: devicon-scroll-right 18s linear infinite;
+}
+
+@keyframes react-logo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: react-logo-spin 3s linear infinite;
+}
+
+@media (max-width: 640px) {
+  .section-wrap {
+    width: min(100% - 2rem, 76rem);
+  }
 }

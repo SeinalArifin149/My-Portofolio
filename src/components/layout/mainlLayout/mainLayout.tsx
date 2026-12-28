@@ -1,6 +1,5 @@
 import type { ReactNode } from "react"
 import { Navbar } from "../navbar/Navbar"
-import Background from "./Background.png"
 
 type MainProps = {
   children: ReactNode
@@ -8,12 +7,9 @@ type MainProps = {
 
 export function Main({ children }: MainProps) {
   return (
-    <div
-      className="min-h-screen pt-27 bg-cover bg-center bg-no-repeat w-full overflow-x-hidden"
-      style={{ backgroundImage: `url(${Background})` }}
-    >
+    <div className="portfolio-main w-full">
       <Navbar />
-      {children}
+      <div className="relative z-10 pt-20">{children}</div>
     </div>
   )
 }

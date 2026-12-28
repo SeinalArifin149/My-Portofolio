@@ -46,55 +46,33 @@ const portfolios = [
   },
 ];
 
-// Konfigurasi animasi container (induk)
 const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
         opacity: 1,
-        transition: {
-            staggerChildren: 0.2, // Jeda antar item 0.2 detik
-        },
+        transition: { staggerChildren: 0.12 },
     },
 };
 
-// Konfigurasi animasi tiap card (anak)
 const itemVariants = {
     hidden: { y: 20, opacity: 0 },
-    visible: {
-        y: 0,
-        opacity: 1,
-        transition: { duration: 0.5 },
-    },
+    visible: { y: 0, opacity: 1, transition: { duration: 0.5 } },
 };
 
 export default function ActifytySection() {
     return (
-        <section className="bg-[#050b16] py-20">
-            <div className="max-w-6xl mx-auto px-6">
-                {/* GRID RESPONSIVE */}
-                <motion.div 
-                    variants={containerVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.2 }}
-                    className="flex gap-6 overflow-x-auto pb-4
-                        sm:grid sm:grid-cols-2 
-                        lg:grid-cols-3 
-                        sm:overflow-visible"
-                >
-                    {portfolios.map((item, index) => (
-                        <motion.div 
-                        key={index} 
-                        variants={itemVariants}
-                        className="
-                        min-w-[85%]
-                        sm:min-w-0
-                        ">
-                            <ActivityCard {...item} />
-                        </motion.div>
-                    ))}
+        <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            className="mb-12 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3"
+        >
+            {portfolios.map((item) => (
+                <motion.div key={item.title} variants={itemVariants} className="min-w-0">
+                    <ActivityCard {...item} />
                 </motion.div>
-            </div>
-        </section>
+            ))}
+        </motion.div>
     );
 }
